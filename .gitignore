@@ -12,6 +12,9 @@
 # next.js
 /.next/
 /out/
+/.generated/
+/public/og/
+/.vercel/
 
 # production
 /build

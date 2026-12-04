@@ -1,4 +1,5 @@
 import { getAllPosts, getPostById } from '@/libs/posts';
+import { getOgImage, ogHeight, ogWidth, readOgManifest } from '@/libs/og.mjs';
 import Layout from '@/components/layout';
 import { formattedDate } from '@/utils/dateFormat';
 import { useRouter } from 'next/router';
@@ -6,7 +7,7 @@ import Head from 'next/head';
 import Script from 'next/script';
 import { useEffect } from 'react';
 
-export default function PostId({ post }) {
+export default function PostId({ post, ogImage }) {
     const router = useRouter();
     const description = post.body.substring(0, 50) + "…";
     const currentUrl = "https://hiragram.app" + router.asPath;
@@ -81,7 +82,9 @@ export default function PostId({ post }) {
                 <meta property="og:description" content={description} />
                 <meta property="og:type" content="article" />
                 <meta property="og:url" content={currentUrl} />
-                <meta property="og:image" content="https://avatars.githubusercontent.com/u/3433324?v=4" />
+                <meta property="og:image" content={ogImage?.url ?? "https://avatars.githubusercontent.com/u/3433324?v=4"} />
+                {ogImage && <meta property="og:image:width" content={String(ogImage.width)} />}
+                {ogImage && <meta property="og:image:height" content={String(ogImage.height)} />}
             </Head>
                 <div className="post-header">
                     <h1 className="post-title">{post.title}</h1>
@@ -141,9 +144,11 @@ export const getStaticProps = async (context) => {
         };
     }
 
+    const imageUrl = getOgImage(readOgManifest(), data);
     return {
         props: {
             post: data,
+            ogImage: imageUrl && { url: imageUrl, width: ogWidth, height: ogHeight },
         },
     };
 }

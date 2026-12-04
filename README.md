@@ -44,6 +44,12 @@ the URL must stay fixed.
 
 See `docs/markdown-posts.md` for more details.
 
+`npm run build` generates title-based share images for Markdown and microCMS
+posts before Next.js builds. The PNGs in `public/og` and their manifest are
+generated files, not committed. Vercel retains unchanged renders in its build
+cache when available. For local development, run `npm run generate:og` to
+generate or refresh the images without building the site.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
