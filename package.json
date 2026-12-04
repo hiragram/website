@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run generate:og && next build",
     "start": "next start",
     "export:microcms-posts": "node scripts/export-microcms-posts.mjs",
+    "generate:og": "tsx scripts/generate-og.mjs",
+    "test:og": "node --test scripts/og.test.mjs",
     "lint": "next lint"
   },
   "dependencies": {
@@ -21,10 +23,14 @@
     "rss": "^1.2.2"
   },
   "devDependencies": {
+    "@next/env": "14.2.15",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@types/rss": "^0.0.32",
+    "@vercel/og": "0.8.5",
+    "opentype.js": "1.3.4",
+    "tsx": "4.21.0",
     "typescript": "^5"
   }
 }
